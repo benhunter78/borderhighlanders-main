@@ -159,6 +159,69 @@
                 margin-top: 0.1rem;
             }
         }
+
+        /* Jump menu at top of pipes tunes */
+        .set-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 2rem;
+            background: white;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 0.75rem 1rem;
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .set-nav-group { flex: 1 1 280px; }
+        .set-nav-label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+        .set-nav ul { list-style: none; margin: 0; padding: 0; }
+        .set-nav li { display: inline; white-space: nowrap; }
+        .set-nav li:not(:last-child)::after { content: "\00B7"; color: #aaa; margin: 0 0.2rem 0 0.45rem; }
+        .set-nav a { color: var(--primary-color); text-decoration: none; font-weight: 500; white-space: nowrap; }
+        .set-nav a:hover { color: var(--accent-color); text-decoration: underline; }
+        .set-nav a span { color: #888; font-weight: 400; }
+
+        /* Keep jumped-to headings clear of the sticky site nav */
+        .pipes-content h3[id] { scroll-margin-top: 5rem; }
+
+        .set-note {
+            margin: -0.75rem 0 0.75rem;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #777;
+        }
+
+        /* Collapsible "No Longer Played" section */
+        .tunes-archive summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        .tunes-archive summary::-webkit-details-marker { display: none; }
+        .tunes-archive summary h2 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0; }
+        .tunes-archive[open] summary h2 { margin-bottom: 1.5rem; }
+        .tunes-archive summary h2::before {
+            content: "\25B8";
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+        .tunes-archive[open] summary h2::before { transform: rotate(90deg); }
+        .tunes-archive summary h2::after {
+            content: "Show";
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #888;
+        }
+        .tunes-archive[open] summary h2::after { content: "Hide"; }
+        .tunes-archive summary:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -207,48 +270,35 @@
         </div>
 
         <div class="container pipes-content active" id="pipes-content">
-        <div class="tunes-section">
-          <h2>New Sets in Progress</h2>
-            <h3>Border Highlanders’ Salute to President C. Scott Green</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                        <th>Chanter Recording</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/SaluteToCSG.pdf" target="_blank">Border Highlanders’ Salute to President C. Scott Green</a></td>
-                        <td><a href="tunes/SaluteToCSG.mp3" target="_blank">Border Highlanders’ Salute to President C. Scott Green</a> (62bpm)</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>The Kesh Jig/Irish Washerwoman</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                        <th>Chanter Recording</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/KeshJig.pdf" target="_blank">The Kesh Jig</a></td>
-                        <td><a href="tunes/KeshJig.mp3" target="_blank">The Kesh Jig</a> (90bpm)</td>
-                    </tr>
-                    <tr>
-                        <td><a href="tunes/IrishWasherwoman.pdf" target="_blank">Irish Washerwoman</a></td>
-                        <td><a href="tunes/IrishWasherwoman.mp3" target="_blank">Irish Washerwoman</a> (90bpm)</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="set-nav" role="navigation" aria-label="Jump to a set">
+            <div class="set-nav-group">
+                <p class="set-nav-label">Standard Band Repertoire</p>
+                <ul>
+                    <li><a href="#set-stb-rowan-tree">Scotland the Brave / Rowan Tree</a></li>
+                    <li><a href="#set-3-4">3/4 Set</a></li>
+                    <li><a href="#set-4-4">4/4 Set</a></li>
+                    <li><a href="#set-highland-cathedral">Highland Cathedral</a></li>
+                    <li><a href="#set-9-8">9/8 Set</a></li>
+                    <li><a href="#set-askaig">Askaig</a></li>
+                    <li><a href="#set-dans-left-ear">Dan's Left Ear</a></li>
+                    <li><a href="#set-blackbear">Blackbear</a></li>
+                    <li><a href="#set-kesh-jig">The Kesh Jig/Irish Washerwoman</a></li>
+                </ul>
+            </div>
+            <div class="set-nav-group">
+                <p class="set-nav-label">Seasonal Repertoire</p>
+                <ul>
+                    <li><a href="#set-amazing-grace">Amazing Grace <span>(Burns Night)</span></a></li>
+                    <li><a href="#set-auld-lang-syne">Auld Lang Syne <span>(Burns Night)</span></a></li>
+                    <li><a href="#set-beer-song">The Beer Song <span>(Homecoming)</span></a></li>
+                    <li><a href="#set-wearing-green">Wearing o' the Green <span>(St. Patrick's Day)</span></a></li>
+                </ul>
+            </div>
         </div>
 
         <div class="tunes-section">
           <h2>Core March Sets</h2>
-            <h3>Scotland the Brave / Rowan Tree</h3>
+            <h3 id="set-stb-rowan-tree">Scotland the Brave / Rowan Tree</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -268,7 +318,7 @@
                 </tbody>
             </table>
 
-            <h3>3/4 Set</h3>
+            <h3 id="set-3-4">3/4 Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -308,7 +358,7 @@
                 </tbody>
             </table>
 
-            <h3>4/4 Set</h3>
+            <h3 id="set-4-4">4/4 Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -340,7 +390,7 @@
         <div class="tunes-section">
             <h2>Other Regularly Played Sets</h2>
 
-            <h3>Highland Cathedral</h3>
+            <h3 id="set-highland-cathedral">Highland Cathedral</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -356,8 +406,8 @@
                     </tr>
                 </tbody>
             </table>
-            
-            <h3>9/8 Set</h3>
+
+            <h3 id="set-9-8">9/8 Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -377,7 +427,171 @@
                 </tbody>
             </table>
 
-             <h3>Competition March Set</h3>
+            <h3 id="set-askaig">Askaig</h3>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                        <th>Chanter Recording</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/BanksOfAskaig(combined).pdf" target="_blank">Banks of Askaig</a></td>
+                        <td><a href="tunes/Askaig-intro.mp3" target="_blank">Banks of Askaig</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="tunes/LeavingPortAskaig.pdf" target="_blank">Leaving Port Askaig</a></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-dans-left-ear">Dan's Left Ear</h3>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                        <th>Chanter Recording</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/DansLeftEar.pdf" target="_blank">Dan's Left Ear</a></td>
+                        <td><a href="tunes/DansLeftEar.mp3" target="_blank">Dan's Left Ear</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-blackbear">Blackbear</h3>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/BlackBear.pdf" target="_blank">Black Bear</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-kesh-jig">The Kesh Jig/Irish Washerwoman</h3>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                        <th>Chanter Recording</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/KeshJig.pdf" target="_blank">The Kesh Jig</a></td>
+                        <td><a href="tunes/KeshJig.mp3" target="_blank">The Kesh Jig</a> (90bpm)</td>
+                    </tr>
+                    <tr>
+                        <td><a href="tunes/IrishWasherwoman.pdf" target="_blank">Irish Washerwoman</a></td>
+                        <td><a href="tunes/IrishWasherwoman.mp3" target="_blank">Irish Washerwoman</a> (90bpm)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tunes-section">
+          <h2>New Sets in Progress</h2>
+            <h3 id="set-salute-csg">Border Highlanders’ Salute to President C. Scott Green</h3>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                        <th>Chanter Recording</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/SaluteToCSG.pdf" target="_blank">Border Highlanders’ Salute to President C. Scott Green</a></td>
+                        <td><a href="tunes/SaluteToCSG.mp3" target="_blank">Border Highlanders’ Salute to President C. Scott Green</a> (62bpm)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tunes-section">
+            <h2>Seasonal Repertoire</h2>
+
+            <h3 id="set-amazing-grace">Amazing Grace</h3>
+            <p class="set-note">Burns Night</p>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/AmazingGrace(harmonies).pdf" target="_blank">Amazing Grace (with harmonies)</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-auld-lang-syne">Auld Lang Syne</h3>
+            <p class="set-note">Burns Night</p>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/AuldLangSyne.pdf" target="_blank">Auld Lang Syne</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-beer-song">The Beer Song</h3>
+            <p class="set-note">Homecoming</p>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/BeerSong.pdf" target="_blank">The Beer Song</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="set-wearing-green">Wearing o' the Green</h3>
+            <p class="set-note">St. Patrick's Day</p>
+            <table class="tunes-table">
+                <thead>
+                    <tr>
+                        <th>Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="tunes/WearingGreen.pdf" target="_blank">Wearing o' the Green</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tunes-section">
+            <h2>Mass Band Tunes Not Included Above</h2>
+
+            <h3>Green Hills/Battles Over</h3>
+            <p>Content coming soon...</p>
+        </div>
+
+        <details class="tunes-section tunes-archive">
+            <summary><h2>No Longer Played (Previously Repertoire)</h2></summary>
+
+            <h3 id="set-competition">Competition March Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -409,128 +623,7 @@
                 </tbody>
             </table>
 
-            <h3>Askaig</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                        <th>Chanter Recording</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/BanksOfAskaig(combined).pdf" target="_blank">Banks of Askaig</a></td>
-                        <td><a href="tunes/Askaig-intro.mp3" target="_blank">Banks of Askaig</a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="tunes/LeavingPortAskaig.pdf" target="_blank">Leaving Port Askaig</a></td>
-                        <td></td>
-                    </tr>
-                </tbody>
-            </table>
-
-           
-
-            <h3>Dan's Left Ear</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                        <th>Chanter Recording</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/DansLeftEar.pdf" target="_blank">Dan's Left Ear</a></td>
-                        <td><a href="tunes/DansLeftEar.mp3" target="_blank">Dan's Left Ear</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-
-
-
-        </div>
-
-        <div class="tunes-section">
-            <h2>Occasionally Played Sets</h2>
-
-            <h3>Auld Lang Syne</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/AuldLangSyne.pdf" target="_blank">Auld Lang Syne</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>The Beer Song</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/BeerSong.pdf" target="_blank">The Beer Song</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>Black Bear Sandwich</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                        <th>Reduced Setting</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/BlackBear.pdf" target="_blank">Black Bear</a></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td><a href="tunes/StB.pdf" target="_blank">Scotland the Brave</a></td>
-                        <td><a href="tunes/StB-reductions.pdf" target="_blank">Scotland the Brave</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>Wearing o' the Green</h3>
-            <table class="tunes-table">
-                <thead>
-                    <tr>
-                        <th>Music</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="tunes/WearingGreen.pdf" target="_blank">Wearing o' the Green</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-
-        </div>
-
-        <div class="tunes-section">
-            <h2>Mass Band Tunes Not Included Above</h2>
-
-            <h3>Green Hills/Battles Over</h3>
-            <p>Content coming soon...</p>
-        </div>
-
-        <div class="tunes-section">
-            <h2>No Longer Played (Previously Repertoire)</h2>
-
-            <h3>Fittie Boatman</h3>
+            <h3 id="set-fittie-boatman">Fittie Boatman</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -544,7 +637,7 @@
                 </tbody>
             </table>
 
-            <h3>Leaving Lochboisdale</h3>
+            <h3 id="set-leaving-lochboisdale">Leaving Lochboisdale</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -558,7 +651,7 @@
                 </tbody>
             </table>
 
- <h3>MSR</h3>
+            <h3 id="set-msr">MSR</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -577,8 +670,8 @@
                     </tr>
                 </tbody>
             </table>
-            
-            <h3>Little 6/8 Set</h3>
+
+            <h3 id="set-little-6-8">Little 6/8 Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -598,7 +691,7 @@
                 </tbody>
             </table>
 
-            <h3>McGuire's Jig</h3>
+            <h3 id="set-mcguires-jig">McGuire's Jig</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -612,7 +705,7 @@
                 </tbody>
             </table>
 
-            <h3>Walking the Floor</h3>
+            <h3 id="set-walking-the-floor">Walking the Floor</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -626,7 +719,7 @@
                 </tbody>
             </table>
 
-            <h3>Wedding Set</h3>
+            <h3 id="set-wedding">Wedding Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -654,7 +747,7 @@
                 </tbody>
             </table>
 
-            <h3>Castle Dangerous/Schiehallion</h3>
+            <h3 id="set-castle-dangerous">Castle Dangerous/Schiehallion</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -682,7 +775,7 @@
                 </tbody>
             </table>
 
-            <h3>Old 3/4 Set</h3>
+            <h3 id="set-old-3-4">Old 3/4 Set</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -702,7 +795,7 @@
                 </tbody>
             </table>
 
-            <h3>Banks/Farewell</h3>
+            <h3 id="set-banks-farewell">Banks/Farewell</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -719,7 +812,7 @@
                 </tbody>
             </table>
 
-            <h3>The Duck/The What of the Who</h3>
+            <h3 id="set-the-duck">The Duck/The What of the Who</h3>
             <table class="tunes-table">
                 <thead>
                     <tr>
@@ -738,7 +831,7 @@
                     </tr>
                 </tbody>
             </table>
-        </div>
+        </details>
         </div>
 
         <div class="container drums-content" id="drums-content">
@@ -882,7 +975,7 @@
                     </tbody>
                 </table>
 
-                <h3>Black Bear Sandwich</h3>
+                <h3>Blackbear</h3>
                 <table class="tunes-table">
                     <thead>
                         <tr>
