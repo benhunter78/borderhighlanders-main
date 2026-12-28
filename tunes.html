@@ -331,28 +331,30 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><a href="tunes/Argylls%20Crossing%20the%20River%20Po.pdf" target="_blank">Argylls Crossing the River Po</a></td>
-                        <td><a href="tunes/ArgyllsPo1.mp3" target="_blank">Argylls Crossing the River Po</a> (80bpm)</td>
+                        <td>
+                            <a href="tunes/Argylls%20Crossing%20the%20River%20Po.pdf" target="_blank">Argylls Crossing the River Po</a><br>
+                            <a href="tunes/Argylls%20Crossing%20the%20River%20Po%20-%20Seconds.pdf" target="_blank">Argylls Crossing the River Po 2nds</a>
+                        </td>
+                        <td>
+                            <!-- data-delay lines the melody up with the 2nds, which start later in their recording -->
+                            <div class="harmony-player" data-title="Argylls Crossing the River Po" data-bpm="80">
+                                <a href="tunes/ArgyllsPo1.mp3" data-delay="0.2232">Melody</a>
+                                <a href="tunes/ArgyllsPo2.mp3">2nds</a>
+                            </div>
+                        </td>
                     </tr>
                     <tr>
-                        <td><a href="tunes/Argylls%20Crossing%20the%20River%20Po%20-%20Seconds.pdf" target="_blank">Argylls Crossing the River Po 2nds</a></td>
-                        <td><a href="tunes/ArgyllsPo2.mp3" target="_blank">Argylls Crossing the River Po 2nds</a> (80bpm)</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td><a href="tunes/ArgyllsPo-combined.mp3" target="_blank">Argylls Crossing the River Po (Combined)</a> (80bpm)</td>
-                    </tr>
-                    <tr>
-                        <td><a href="tunes/Mingulay%20Boat%20Song.pdf" target="_blank">Mingulay Boat Song</a></td>
-                        <td><a href="tunes/Mingulay1.mp3" target="_blank">Mingulay Boat Song</a> (80bpm)</td>
-                    </tr>
-                    <tr>
-                        <td><a href="tunes/Mingulay%20Boat%20Song%20-%20seconds.pdf" target="_blank">Mingulay Boat Song 2nds</a></td>
-                        <td><a href="tunes/Mingulay2.mp3" target="_blank">Mingulay Boat Song 2nds</a> (80bpm)</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td><a href="tunes/Mingulay-combined.mp3" target="_blank">Mingulay Boat Song (Combined)</a> (80bpm)</td>
+                        <td>
+                            <a href="tunes/Mingulay%20Boat%20Song.pdf" target="_blank">Mingulay Boat Song</a><br>
+                            <a href="tunes/Mingulay%20Boat%20Song%20-%20seconds.pdf" target="_blank">Mingulay Boat Song 2nds</a>
+                        </td>
+                        <td>
+                            <!-- data-delay lines the melody up with the 2nds, which start later in their recording -->
+                            <div class="harmony-player" data-title="Mingulay Boat Song" data-bpm="80">
+                                <a href="tunes/Mingulay1.mp3" data-delay="0.0713">Melody</a>
+                                <a href="tunes/Mingulay2.mp3">2nds</a>
+                            </div>
+                        </td>
                     </tr>
                     <tr>
                         <td></td>
@@ -1073,6 +1075,7 @@
         <a href="#" id="vandalize-link" class="vandalize-link">Vandalize this page!</a>
     </footer>
     <script src="script.js"></script>
+    <script src="harmony-player.js"></script>
     <script>
         // Tunes page password protection
         (function() {
@@ -1182,6 +1185,13 @@
             const ICONS = '<svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>' +
                           '<svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg>';
             let nowPlaying = null;
+            let harmonyPlaying = null;
+
+            // Only one recording at a time, including the harmony players (harmony-player.js)
+            document.addEventListener('harmonyplay', function(e) {
+                harmonyPlaying = e.detail;
+                if (nowPlaying) nowPlaying.pause();
+            });
 
             // Tick marks at 0.5x, 1x and 2x
             const ticks = document.createElement('datalist');
@@ -1292,6 +1302,7 @@
 
                 audio.addEventListener('play', function() {
                     nowPlaying = audio;
+                    if (harmonyPlaying) harmonyPlaying.pause();
                     audio.playbackRate = currentRate();
                     player.classList.add('is-playing');
                     toggle.setAttribute('aria-label', 'Pause ' + name);
