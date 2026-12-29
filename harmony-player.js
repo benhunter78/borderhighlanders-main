@@ -13,6 +13,9 @@
  * data-delay (seconds, optional) holds a part back when its recording starts
  * earlier than the others. Recordings exported from the same start point need none.
  *
+ * data-length (seconds, optional, on the div) ends the tune there, for when one
+ * recording runs on after the music has finished.
+ *
  * All parts run off one clock and are always playing; the buttons only change
  * their volume. That is why a part switched on midway is already in the right place.
  */
@@ -110,7 +113,7 @@
                         next: null,     // where the previous slice would carry on
                         out: new Float32Array(this.hop)
                     }));
-                    this.length = Math.max(...this.parts.map((p) => p.data.length + p.delay));
+                    this.length = m.length * sampleRate;
                 } else if (m.type === 'play') {
                     this.playing = true;
                 } else if (m.type === 'pause') {
@@ -325,6 +328,7 @@
             timeEl.textContent = 'loading…';
             const data = await Promise.all(parts.map(function(p) { return loadPart(p.href); }).concat(ready));
             duration = Math.max(...parts.map(function(p, i) { return data[i].length / context.sampleRate + p.delay; }));
+            duration = Math.min(duration, parseFloat(root.dataset.length) || duration);
             node = new AudioWorkletNode(context, 'harmony-engine', { numberOfInputs: 0, outputChannelCount: [1] });
             node.connect(context.destination);
             node.port.onmessage = function(e) {
@@ -341,6 +345,7 @@
             };
             node.port.postMessage({
                 type: 'load',
+                length: duration,
                 parts: parts.map(function(p, i) { return { data: data[i], delay: p.delay, on: p.on }; })
             }, parts.map(function(p, i) { return data[i].buffer; }));
             seek.disabled = false;
