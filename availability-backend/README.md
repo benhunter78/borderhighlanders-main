@@ -17,6 +17,7 @@
 - Events come from the band Google Calendar for the next 60 days (`DAYS_AHEAD` in `Code.gs`). Add or change an event in Google Calendar and it shows up on the page automatically.
 - If you edit `Code.gs` later, use **Deploy > Manage deployments > Edit (pencil) > Version: New version** so the URL stays the same.
 - Events titled exactly "Band Practice" appear twice: in the Practice table (band members) and the Lessons table (students and instructors, answered separately). Every other event goes in Performances (band members only).
+- Events with a title starting with `*` are regional piping events. They are left off the availability page and listed separately on `members.html`.
 - You can also edit the `People` tab directly in the sheet: `role` is `member` or `student`; `instrument` is `piper`, `snare`, `tenor`, `bass`, or `drum major`; put `yes` in `instructor` for band members who instruct. Leave the `id` column alone for existing rows; new rows added by hand need a unique id (any short text).
 - Emails are never sent to the public page; only names, roles, and levels are.
 - One-off polls (like `potluck.html`) use the same roster but aren't on the calendar. Each poll page sets a `POLL_ID` and a list of `OPTIONS`; answers land in the `Availability` tab with an eventKey of `poll:<pollId>/<optionId>`. Everyone on the roster can answer. To make a new poll, copy `potluck.html` and change the heading, `POLL_ID`, and `OPTIONS`; no backend change is needed.

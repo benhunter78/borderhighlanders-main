@@ -60,6 +60,10 @@
                     <h2>Upcoming Performances</h2>
                     <div id="performance-list" aria-live="polite"><p class="avail-loading">Loading&hellip;</p></div>
                 </div>
+                <div class="tunes-section">
+                    <h2>Regional Piping Events</h2>
+                    <div id="regional-list" aria-live="polite"><p class="avail-loading">Loading&hellip;</p></div>
+                </div>
             </div>
 
             <div class="tunes-section">
@@ -158,6 +162,9 @@
                 return fmt(ev.start, opts) + ' \u2013 ' + fmt(ev.end, opts);
             }
 
+            // A title starting with * is a regional piping event, not a band event.
+            const isRegional = ev => /^\s*\*/.test(ev.title);
+            const cleanTitle = ev => ev.title.replace(/^[\s*]+/, '');
             // "Band Practice" is a practice. "No Practice" or "Band Practice - Cancelled" means there isn't one.
             const mentionsPractice = ev => /practice/i.test(ev.title);
             const isCancelled = ev => /\bno\b.*practice|cancel/i.test(ev.title);
@@ -172,9 +179,10 @@
             function renderSaturdays(events) {
                 $('saturday-list').innerHTML = '<ul class="members-list">' + nextSaturdays(4).map(day => {
                     const onDay = events.filter(ev => firstDay(ev) <= day && lastDay(ev) >= day);
-                    const cancelled = onDay.some(ev => mentionsPractice(ev) && isCancelled(ev));
-                    const practice = !cancelled && onDay.find(mentionsPractice);
-                    const other = onDay.filter(ev => !mentionsPractice(ev) && !isCancelled(ev)).map(ev => ev.title);
+                    const cancelled = onDay.some(ev => !isRegional(ev) && mentionsPractice(ev) && isCancelled(ev));
+                    const practice = !cancelled && onDay.find(ev => !isRegional(ev) && mentionsPractice(ev));
+                    // Regional events are only mentioned when there's no practice, since they may be why
+                    const other = onDay.filter(ev => !isCancelled(ev) && (isRegional(ev) ? !practice : !mentionsPractice(ev))).map(cleanTitle);
                     const details = [];
                     if (practice && !practice.allDay) details.push(timeRange(practice));
                     if (practice && practice.location) details.push(practice.location);
@@ -186,20 +194,20 @@
                 }).join('') + '</ul>';
             }
 
-            function renderPerformances(events) {
-                const list = events.filter(ev => !mentionsPractice(ev) && !isCancelled(ev) && new Date(ev.end) > Date.now())
+            function renderEvents(id, events, emptyText) {
+                const list = events.filter(ev => !isCancelled(ev) && new Date(ev.end) > Date.now())
                     .sort((a, b) => new Date(a.start) - new Date(b.start));
                 if (!list.length) {
-                    $('performance-list').innerHTML = '<p class="avail-loading">No performances on the calendar in the next 60 days.</p>';
+                    $(id).innerHTML = '<p class="avail-loading">' + emptyText + '</p>';
                     return;
                 }
-                $('performance-list').innerHTML = '<ul class="members-list">' + list.map(ev => {
+                $(id).innerHTML = '<ul class="members-list">' + list.map(ev => {
                     const first = firstDay(ev), last = lastDay(ev);
                     const details = [];
                     if (!ev.allDay) details.push(first === last ? timeRange(ev) : 'Starts ' + fmt(ev.start, { hour: 'numeric', minute: '2-digit' }));
                     if (ev.location) details.push(ev.location);
                     return '<li><span class="members-date">' + showDay(first) + (ev.allDay && last !== first ? ' \u2013 ' + showDay(last) : '') + '</span>' +
-                        '<span class="members-details"><strong>' + esc(ev.title) + '</strong>' +
+                        '<span class="members-details"><strong>' + esc(cleanTitle(ev)) + '</strong>' +
                         details.map(d => '<span>' + esc(d) + '</span>').join('') + '</span></li>';
                 }).join('') + '</ul>';
             }
@@ -213,9 +221,12 @@
                     const data = await res.json();
                     if (data.error) throw new Error(data.error);
                     renderSaturdays(data.events);
-                    renderPerformances(data.events);
+                    renderEvents('performance-list', data.events.filter(ev => !isRegional(ev) && !mentionsPractice(ev)),
+                        'No performances on the calendar in the next 60 days.');
+                    renderEvents('regional-list', data.events.filter(isRegional),
+                        'No regional piping events on the calendar in the next 60 days.');
                 } catch (err) {
-                    ['saturday-list', 'performance-list'].forEach(id => {
+                    ['saturday-list', 'performance-list', 'regional-list'].forEach(id => {
                         $(id).innerHTML = '<p class="avail-loading">Could not load the schedule. Please check the <a href="calendar.html">band calendar</a>.</p>';
                     });
                 }

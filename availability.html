@@ -392,7 +392,8 @@
                 try {
                     const data = await api({ action: 'data' });
                     state.people = data.people;
-                    state.events = data.events;
+                    // Titles starting with * are regional piping events, listed on members.html only
+                    state.events = data.events.filter(ev => !/^\s*\*/.test(ev.title));
                     state.availability = data.availability;
                     // Keep "me" in sync with any name changes
                     if (state.me) {
