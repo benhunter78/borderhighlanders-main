@@ -1410,6 +1410,21 @@ a.members-link:focus-visible {
     border-color: var(--accent-color);
 }
 
+.members-link.featured {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.members-link.featured strong {
+    color: white;
+}
+
+body.vandalized .members-link.featured,
+body.vandalized .members-link.featured strong {
+    color: #000;
+}
+
 .members-link.soon {
     border: 2px dashed #ccc;
 }
