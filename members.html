@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Border Highlanders Pipes & Drums</title>
+
+    <link rel="preload" as="image" href="images/portrait.jpg">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
+    <link rel="manifest" href="/fav/site.webmanifest">
+    <link rel="icon" href="/fav/favicon.ico" type="image/x-icon">
+</head>
+<body class="page-members">
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="moscow-burns-night.html">Moscow Burns Night</a></li>
+            <li><a href="join.html">Join</a></li>
+            <li><a href="members.html" class="active">Members</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <img src="images/CrestSquareTransparent.png" alt="Border Highlanders Crest" class="hero-logo">
+            <div class="hero-text">
+                <h1>Members</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="password-prompt" id="password-prompt">
+        <div class="container">
+            <h2>This page is password protected</h2>
+            <p>Please enter the band password to see the members page.</p>
+            <form class="password-form" id="password-form">
+                <input type="password" id="password-input" placeholder="Enter password" autocomplete="off">
+                <button type="submit">Continue</button>
+                <p class="password-error" id="password-error" style="display: none;">Incorrect password. Please try again.</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="tunes-protected" id="tunes-content">
+        <div class="container">
+            <div class="members-schedule">
+                <div class="tunes-section">
+                    <h2>Next Four Saturdays</h2>
+                    <div id="saturday-list" aria-live="polite"><p class="avail-loading">Loading&hellip;</p></div>
+                </div>
+                <div class="tunes-section">
+                    <h2>Upcoming Performances</h2>
+                    <div id="performance-list" aria-live="polite"><p class="avail-loading">Loading&hellip;</p></div>
+                </div>
+            </div>
+
+            <div class="tunes-section">
+                <h2>Members' Resources</h2>
+                <div class="members-links">
+                    <a class="members-link" href="documents/BHPDmanual2025.pdf" target="_blank" rel="noopener">
+                        <strong>Band Manual</strong><span>Opens as a PDF</span>
+                    </a>
+                    <a class="members-link" href="tunes.html">
+                        <strong>Tunes</strong><span>Sheet music and recordings</span>
+                    </a>
+                    <a class="members-link" href="availability.html">
+                        <strong>Availability</strong><span>Mark which events you can make</span>
+                    </a>
+                    <!-- When the Lessons page is ready, change this div to: <a class="members-link" href="lessons.html"> ... </a> -->
+                    <div class="members-link soon">
+                        <strong>Lessons</strong><span>Coming soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Border Highlanders Pipes & Drums</p>
+        <p>Scottish Highland piping and drumming on the Palouse since 1974</p>
+        <a href="#" id="vandalize-link" class="vandalize-link">Vandalize this page!</a>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // Page password (same password and saved login as the Tunes and Availability pages)
+        (function() {
+            const CORRECT_PASSWORD = 'MoscowPullman';
+            const AUTH_KEY = 'tunesAuth';
+            const EXPIRY_DAYS = 30;
+
+            function checkAuth() {
+                try {
+                    const { timestamp } = JSON.parse(localStorage.getItem(AUTH_KEY));
+                    if (Date.now() - timestamp < EXPIRY_DAYS * 24 * 60 * 60 * 1000) return true;
+                } catch (e) {}
+                localStorage.removeItem(AUTH_KEY);
+                return false;
+            }
+
+            function unlockPage() {
+                document.getElementById('password-prompt').style.display = 'none';
+                document.getElementById('tunes-content').classList.add('unlocked');
+                localStorage.setItem(AUTH_KEY, JSON.stringify({ timestamp: Date.now() }));
+                window.dispatchEvent(new Event('page-unlocked'));
+            }
+
+            document.getElementById('password-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (document.getElementById('password-input').value === CORRECT_PASSWORD) {
+                    unlockPage();
+                } else {
+                    document.getElementById('password-error').style.display = 'block';
+                    document.getElementById('password-input').value = '';
+                    document.getElementById('password-input').focus();
+                }
+            });
+
+            window.addEventListener('DOMContentLoaded', function() {
+                if (checkAuth()) unlockPage();
+                else document.getElementById('password-input').focus();
+            });
+        })();
+
+        // Practices and performances from the band Google Calendar
+        (function() {
+            // Same Google Apps Script web app as availability.html (see availability-backend/README.md)
+            const API_URL = 'https://script.google.com/macros/s/AKfycbxhyl4tg7rLEfNOBjWlhK-I93guZumr81XuGRv7lQ46uAOrfPxmhpLw382ZgU896JULfA/exec';
+            const TZ = 'America/Los_Angeles';
+            const DAY = 24 * 60 * 60 * 1000;
+            const $ = id => document.getElementById(id);
+
+            function esc(s) {
+                return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            }
+            function fmt(date, opts) {
+                return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: TZ }, opts)).format(new Date(date));
+            }
+            // Calendar day in Pacific time as YYYY-MM-DD, which sorts and compares as text
+            function dayOf(date) {
+                return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(date));
+            }
+            function firstDay(ev) { return dayOf(ev.start); }
+            // End times are exclusive, so an all-day event ends at midnight the next day
+            function lastDay(ev) { return dayOf(Math.max(new Date(ev.start), new Date(ev.end) - 1)); }
+            function showDay(day) {
+                return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(day + 'T00:00:00Z'));
+            }
+            function timeRange(ev) {
+                const opts = { hour: 'numeric', minute: '2-digit' };
+                return fmt(ev.start, opts) + ' \u2013 ' + fmt(ev.end, opts);
+            }
+
+            // "Band Practice" is a practice. "No Practice" or "Band Practice - Cancelled" means there isn't one.
+            const mentionsPractice = ev => /practice/i.test(ev.title);
+            const isCancelled = ev => /\bno\b.*practice|cancel/i.test(ev.title);
+
+            // Today counts if today is a Saturday
+            function nextSaturdays(count) {
+                const today = new Date(dayOf(Date.now()) + 'T00:00:00Z');
+                const first = today.getTime() + (6 - today.getUTCDay()) * DAY;
+                return Array.from({ length: count }, (_, i) => new Date(first + i * 7 * DAY).toISOString().slice(0, 10));
+            }
+
+            function renderSaturdays(events) {
+                $('saturday-list').innerHTML = '<ul class="members-list">' + nextSaturdays(4).map(day => {
+                    const onDay = events.filter(ev => firstDay(ev) <= day && lastDay(ev) >= day);
+                    const cancelled = onDay.some(ev => mentionsPractice(ev) && isCancelled(ev));
+                    const practice = !cancelled && onDay.find(mentionsPractice);
+                    const other = onDay.filter(ev => !mentionsPractice(ev) && !isCancelled(ev)).map(ev => ev.title);
+                    const details = [];
+                    if (practice && !practice.allDay) details.push(timeRange(practice));
+                    if (practice && practice.location) details.push(practice.location);
+                    details.push(...other);
+                    return '<li><span class="members-date">' + showDay(day) + '</span>' +
+                        '<span class="members-details"><strong class="' + (practice ? 'members-yes' : 'members-no') + '">' +
+                        (practice ? 'Practice' : 'No practice') + '</strong>' +
+                        details.map(d => '<span>' + esc(d) + '</span>').join('') + '</span></li>';
+                }).join('') + '</ul>';
+            }
+
+            function renderPerformances(events) {
+                const list = events.filter(ev => !mentionsPractice(ev) && !isCancelled(ev) && new Date(ev.end) > Date.now())
+                    .sort((a, b) => new Date(a.start) - new Date(b.start));
+                if (!list.length) {
+                    $('performance-list').innerHTML = '<p class="avail-loading">No performances on the calendar in the next 60 days.</p>';
+                    return;
+                }
+                $('performance-list').innerHTML = '<ul class="members-list">' + list.map(ev => {
+                    const first = firstDay(ev), last = lastDay(ev);
+                    const details = [];
+                    if (!ev.allDay) details.push(first === last ? timeRange(ev) : 'Starts ' + fmt(ev.start, { hour: 'numeric', minute: '2-digit' }));
+                    if (ev.location) details.push(ev.location);
+                    return '<li><span class="members-date">' + showDay(first) + (ev.allDay && last !== first ? ' \u2013 ' + showDay(last) : '') + '</span>' +
+                        '<span class="members-details"><strong>' + esc(ev.title) + '</strong>' +
+                        details.map(d => '<span>' + esc(d) + '</span>').join('') + '</span></li>';
+                }).join('') + '</ul>';
+            }
+
+            let started = false;
+            async function start() {
+                if (started) return;
+                started = true;
+                try {
+                    const res = await fetch(API_URL + '?action=data');
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error);
+                    renderSaturdays(data.events);
+                    renderPerformances(data.events);
+                } catch (err) {
+                    ['saturday-list', 'performance-list'].forEach(id => {
+                        $(id).innerHTML = '<p class="avail-loading">Could not load the schedule. Please check the <a href="calendar.html">band calendar</a>.</p>';
+                    });
+                }
+            }
+            window.addEventListener('page-unlocked', start);
+        })();
+    </script>
+</body>
+</html>

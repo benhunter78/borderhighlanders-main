@@ -1337,3 +1337,84 @@ button.avail-cell.editable:hover {
         padding: 0.5rem;
     }
 }
+
+/* Members page */
+.members-schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 0 2rem;
+}
+
+.members-list {
+    list-style: none;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.members-list li {
+    display: flex;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.members-list li:last-child {
+    border-bottom: none;
+}
+
+.members-date {
+    flex: 0 0 6.5rem;
+    font-weight: 600;
+}
+
+.members-details span {
+    display: block;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.members-yes {
+    color: var(--primary-color);
+}
+
+.members-no {
+    color: #a33;
+}
+
+.members-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.members-link {
+    display: block;
+    padding: 1.25rem;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.members-link strong {
+    display: block;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+a.members-link:hover,
+a.members-link:focus-visible {
+    border-color: var(--accent-color);
+}
+
+.members-link.soon {
+    border: 2px dashed #ccc;
+}
+
+.members-link.soon strong,
+.members-link.soon span {
+    color: #666;
+}
