@@ -14,26 +14,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
     <link rel="manifest" href="/fav/site.webmanifest">
     <link rel="icon" href="/fav/favicon.ico" type="image/x-icon">
-
-    <style>
-        /* Flashing "on sale" banner. Kept under 3 flashes per second for photosensitive visitors. */
-        .sold-out.on-sale {
-            background-color: #c2185b;
-            font-size: 1.5rem;
-            animation: on-sale-flash 3s step-end infinite;
-        }
-        @keyframes on-sale-flash {
-            0%     { background-color: #c2185b; }
-            16.67% { background-color: #6a1b9a; }
-            33.33% { background-color: #1565c0; }
-            50%    { background-color: #00695c; }
-            66.67% { background-color: #2e7d32; }
-            83.33% { background-color: #bf360c; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .sold-out.on-sale { animation: none; }
-        }
-    </style>
 </head>
 <body class="page-burns">
     <nav>
@@ -65,21 +45,17 @@
         </div>
 
         <div class="content-section">
-            <p>Moscow Robert Burns Night is scheduled for Saturday, January 23rd, 2027 at 4pm at the 1912 Center in Moscow with a whisky tasting scheduled before the event. Details on the tasting will be sent to those who purchase tickets for the dinner.</p>
+            <p>Moscow Robert Burns Night is scheduled for Saturday, January 23rd, 2027 at 4pm at the 1912 Center in Moscow with a whisky tasting scheduled before the event. Details on the tasting will be sent to ticket holders.</p>
 
             <p><strong>Note that it's a potluck – see below for more information!</strong></p>
 
-            <!-- Switches automatically at the sale time set in the script at the bottom of this page -->
-            <div class="sold-out" data-sale="before">
-                Tickets go on sale Saturday, December 26th, 2026 at 12pm PST
-            </div>
-            <div class="sold-out on-sale" data-sale="after" hidden>
-                Tickets are on sale now! <a href="https://borderhighlanders.square.site/" style="color: inherit; text-decoration: underline;">Buy tickets</a>
+            <div class="sold-out">
+                SOLD OUT!
             </div>
 
-            <p><span data-sale="before">Tickets will be sold online at</span><span data-sale="after" hidden>Tickets are available online at</span> <a href="https://borderhighlanders.square.site/">borderhighlanders.square.site</a>. Note that tickets for the 2026 event sold out in less than 30 minutes.</p>
+            <p>Tickets for the 2027 event went on sale on December 26, 2026 and are now sold out. <strong>Want to be put on the waitlist?</strong> <a href="contact.html">Contact us</a> and we'll add you.</p>
 
-            <p><strong>Don't see tickets on the Square site after noon?</strong> Your browser may be showing an old version of the page, so try a hard refresh. On Windows, press Ctrl + Shift + R. On a Mac, press Cmd + Shift + R (in Safari, press Cmd + Option + R). On a phone, close the tab and open the link again, or try a private/incognito tab.</p>
+            <p>Want to be notified what time tickets will go on sale next year? Please let us know via our <a href="contact.html">Contact page</a>.</p>
         </div>
 
         <div class="content-section">
@@ -89,12 +65,12 @@
 
         <div class="content-section">
             <h2>Tickets</h2>
-            <p>Tickets are $25 apiece, and all profits from the event go to the Border Highlanders (it's our most important fundraiser of the year). You won't receive physical tickets and you don't need to print anything out.</p>
+            <p>Tickets for the 2027 event are sold out. All profits from the event go to the Border Highlanders (it's our most important fundraiser of the year). If you bought tickets, you won't receive physical tickets and you don't need to print anything out.</p>
         </div>
 
         <div class="content-section">
             <h2>Reserving Tables</h2>
-            <p>We can reserve seating blocks for groups of 6-12 people. <strong>Please buy your tickets first</strong>, then <a href="contact.html">contact us</a> to request seating together for your party.</p>
+            <p>We can reserve seating blocks for groups of 6-12 people. If you already have your tickets, <a href="contact.html">contact us</a> to request seating together for your party.</p>
         </div>
 
         <div class="content-section">
@@ -114,21 +90,5 @@
         <a href="#" id="vandalize-link" class="vandalize-link">Vandalize this page!</a>
     </footer>
     <script src="script.js"></script>
-    <script>
-        // Switch the ticket notices from "before" to "after" at the sale time (noon Pacific)
-        (function() {
-            const saleStart = new Date('2026-12-26T12:00:00-08:00').getTime();
-            let timer;
-            function update() {
-                if (Date.now() < saleStart) return;
-                clearInterval(timer);
-                document.querySelectorAll('[data-sale]').forEach(function(el) {
-                    el.hidden = el.dataset.sale === 'before';
-                });
-            }
-            timer = setInterval(update, 1000);
-            update();
-        })();
-    </script>
 </body>
 </html>
